@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+pydantic
+httpx
+sqlalchemy
+psycopg2-binary
+redis
+playwright
+beautifulsoup4
+lxml
+pyyaml
+sentence-transformers
+qdrant-client
