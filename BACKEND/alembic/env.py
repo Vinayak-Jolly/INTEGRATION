@@ -10,7 +10,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from storage.db import Base
-from config import config as app_config
+from BACKEND.plugin_api.config import config as app_config
 
 # this is the Alembic Config object
 config = context.config

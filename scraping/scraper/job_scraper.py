@@ -1,19 +1,38 @@
 from playwright.async_api import async_playwright
-from scraper.compliance import is_domain_allowed
-from scraper.robots_checker import is_path_allowed
-from storage.raw_store import store_raw_signal
 
-from plugin_api.frai_models import FraiEvent
-from events.frai_event_types import INTENT_SIGNAL
+from scraping.scraper.compliance import is_domain_allowed
+from scraping.scraper.robots_checker import is_path_allowed
+from scraping.storage.raw_store import store_raw_signal
 
 TARGET_URLS = [
-    "https://boards.greenhouse.io/example",
-    "https://jobs.lever.co/example"
+    # -------- Greenhouse (boards.greenhouse.io/<company>) --------
+    "https://boards.greenhouse.io/airbnb",
+    "https://boards.greenhouse.io/stripe",
+    "https://boards.greenhouse.io/coinbase",
+    "https://boards.greenhouse.io/dropbox",
+    "https://boards.greenhouse.io/robinhood",
+    "https://boards.greenhouse.io/doordash",
+    "https://boards.greenhouse.io/square",
+    "https://boards.greenhouse.io/lyft",
+    "https://boards.greenhouse.io/pinterest",
+    "https://boards.greenhouse.io/reddit",
+
+    # -------- Lever (jobs.lever.co/<company>) --------
+    "https://jobs.lever.co/figma",
+    "https://jobs.lever.co/ramp",
+    "https://jobs.lever.co/robinhood",
+    "https://jobs.lever.co/coinbase",
+    "https://jobs.lever.co/zipline",
+    "https://jobs.lever.co/postmates",
+    "https://jobs.lever.co/rover",
+    "https://jobs.lever.co/handshake",
+    "https://jobs.lever.co/angellist",
+    "https://jobs.lever.co/honey",
 ]
 
-async def scrape_and_emit():
 
-    events = []
+async def scrape_and_emit():
+    signals = []
 
     async with async_playwright() as p:
         browser = await p.chromium.launch()
@@ -39,17 +58,12 @@ async def scrape_and_emit():
             # 4. Store raw data
             store_raw_signal(url, html)
 
-            # 5. Emit Frai intent event
-            events.append(
-                FraiEvent(
-                    event_type=INTENT_SIGNAL,
-                    payload={
-                        "source": url,
-                        "snippet": html[:1500]
-                    }
-                )
-            )
+            # 5. Return plain signal
+            signals.append({
+                "source": url,
+                "snippet": html[:1500]
+            })
 
         await browser.close()
 
-    return events
+    return signals

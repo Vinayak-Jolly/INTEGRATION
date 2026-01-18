@@ -2,7 +2,7 @@
 import json
 import redis
 from typing import Optional, Dict, Any
-from config import config
+from BACKEND.plugin_api.config import config
 
 
 class RedisQueue:

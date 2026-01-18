@@ -1,5 +1,8 @@
 import asyncio
-from scraper.job_scraper import scrape_and_emit
+from scraping.scraper.job_scraper import scrape_and_emit
+async def run_scraper():
+    signals = await scrape_and_emit()
+    return signals
 
 async def scheduled_scrape_loop():
     while True:

@@ -11,7 +11,7 @@ class Config:
     # Database
     DATABASE_URL = os.getenv(
         "DATABASE_URL",
-        "postgresql://outbound:outbound@localhost:5432/outbound_machine"
+       "postgresql://postgres:frai@localhost:5432/outbound_plugin"
     )
     
     # Redis

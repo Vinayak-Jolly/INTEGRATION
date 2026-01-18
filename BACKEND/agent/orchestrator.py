@@ -3,7 +3,7 @@ from typing import Optional
 from sqlalchemy.orm import Session
 from storage.db import DatabaseManager
 from storage.redis_queue import redis_queue
-from config import config
+from BACKEND.plugin_api.config import config
 
 
 class OutboundAgent:

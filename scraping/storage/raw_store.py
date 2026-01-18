@@ -1,5 +1,7 @@
 from sqlalchemy import create_engine, text
-from plugin_api.config import DATABASE_URL
+from BACKEND.plugin_api.config import config
+DATABASE_URL = config.DATABASE_URL
+
 
 engine = create_engine(DATABASE_URL)
 

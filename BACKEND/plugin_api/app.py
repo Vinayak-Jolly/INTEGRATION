@@ -10,7 +10,7 @@ from models.events import (
 )
 from storage.db import init_db, get_db, SessionLocal
 from storage.redis_queue import redis_queue
-from config import config
+from BACKEND.plugin_api.config import config
 
 
 @asynccontextmanager

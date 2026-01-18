@@ -4,7 +4,7 @@ from typing import Optional
 from sqlalchemy import create_engine, Column, Integer, String, DateTime, Text, JSON
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker, Session
-from config import config
+from BACKEND.plugin_api.config import config
 
 Base = declarative_base()
 
